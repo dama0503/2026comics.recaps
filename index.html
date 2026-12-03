@@ -1,1 +1,68 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026 Comics Recap</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Bangers&display=swap"><link rel="stylesheet" href="style.css?v=2.6.6"></head><body><section class="tools"><button id="lang">English</button><label><span data-t="theme"></span> <select id="theme"><option value="paper">Paper</option><option value="crime">Crime File / 犯罪檔案</option><option value="cover">Comic Cover</option><option value="hero">Hero</option><option value="mono">Mono</option><option value="night">Night</option></select></label><label><span data-t="color"></span> <input id="color" type="color"></label><button id="reset" data-t="reset"></button><small id="status" role="status"></small></section><section class="tools radio"><strong>PANEL PRESS RADIO</strong><select id="track" aria-label="BGM"></select><button id="prev">⏮</button><button id="play">▶</button><button id="next">⏭</button><label>VOL <input id="volume" type="range" min="0" max="100" value="30"></label><small id="musicStatus" role="status"></small><small>Music by Kevin MacLeod · <a href="https://incompetech.com/music/royalty-free/" target="_blank" rel="noopener">Source / license</a></small><audio id="bgm" preload="none"></audio></section><main><div class="posterwrap"><canvas id="poster" width="1600" height="1960" aria-label="Comic recap preview"></canvas><div id="hotspots"></div></div><div class="actions"><button id="download" data-t="download"></button><a id="fallback" hidden data-t="open" target="_blank" rel="noopener"></a></div></main><dialog id="modal"><div id="modalbody"></div></dialog><input id="pick" type="file" accept="image/*" hidden><div id="plateParty" hidden aria-live="polite"></div><script src="script.js?v=2.6.6"></script></body></html>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f1e7">
+  <title>SHELF CRISIS — 2026 Comics Recap</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Bangers&display=swap">
+  <link rel="stylesheet" href="./style.css?v=ac2">
+</head>
+<body>
+  <div class="edition">
+    <header>
+      <div class="issue"><span>VOL. 01 <b> / </b> DEC. 2026</span><button id="lang">English</button></div>
+      <div class="masthead"><h1>SHELF CRISIS</h1><div class="edition-title"><span>2026 COMICS RECAP</span><strong data-ui="edition">美漫年度收藏回顧</strong></div></div>
+    </header>
+    <main>
+      <div class="toolrow">
+        <details id="settings"><summary data-ui="settings">海報設定</summary>
+          <div class="settings-content">
+            <label><span data-t="theme"></span><select id="theme"><option value="paper">Paper</option><option value="crime">Crime File / 犯罪檔案</option><option value="cover">Comic Cover</option><option value="hero">Hero</option><option value="mono">Mono</option><option value="night">Night</option></select></label>
+            <label><span data-t="color"></span><input id="color" type="color"></label>
+            <button id="reset" data-t="reset"></button>
+          </div>
+        </details>
+        <span id="themeName" class="theme-name">Paper</span>
+        <small id="status" role="status"></small>
+        <button id="download" class="primary" data-t="download">下載 PNG</button>
+      </div>
+      <a id="fallback" hidden data-t="open" target="_blank" rel="noopener"></a>
+      <section class="radio" aria-label="Shelf Crisis Radio">
+        <div class="radio-main"><button id="play" class="play" aria-label="播放音樂">▶</button><strong>SHELF CRISIS RADIO</strong><span id="nowPlaying"></span><button id="tune" aria-expanded="false" aria-controls="radioPanel" data-ui="tune">選曲與音量</button></div>
+        <div id="radioPanel" class="radio-panel" hidden>
+          <label><span data-ui="track">曲目</span><select id="track"></select></label>
+          <div class="transport"><button id="prev" aria-label="上一首">⏮</button><button id="next" aria-label="下一首">⏭</button></div>
+          <label><span data-ui="volume">音量</span><input id="volume" type="range" min="0" max="100" value="30"></label>
+          <small>Music by Kevin MacLeod · <a href="https://incompetech.com/music/royalty-free/" target="_blank" rel="noopener">Source / license</a></small>
+        </div>
+        <small id="musicStatus" role="status"></small><audio id="bgm" preload="none"></audio>
+      </section>
+      <section class="workbench">
+        <div class="viewbar"><h2 data-ui="preview">海報預覽</h2><span class="hint" data-ui="hint">點封面上傳照片，點文字就能修改。</span></div>
+        <div class="view-switch" role="group" aria-label="編輯檢視"><button id="previewTab" aria-controls="proof" aria-pressed="true" data-ui="preview">海報預覽</button><button id="indexTab" aria-controls="indexPanel" aria-pressed="false" data-ui="index">分類索引</button></div>
+        <div id="proof">
+          <p class="mobile-hint" data-ui="hint">點封面上傳照片，點文字就能修改。</p>
+          <div class="proof-frame"><div class="posterwrap"><canvas id="poster" width="1600" height="1960" aria-label="Comic recap preview"></canvas><div id="hotspots"></div></div></div>
+        </div>
+        <section id="indexPanel" aria-label="分類索引">
+          <div class="index-heading"><h2 data-ui="index">分類索引</h2><span id="coverCount"></span></div>
+          <details id="collector"><summary data-ui="collector">收藏者資料</summary><div class="index-actions" id="collectorActions"></div></details>
+          <div id="indexRows"></div>
+        </section>
+      </section>
+    </main>
+    <footer><strong>SHELF CRISIS</strong><span>VOL. 01 &nbsp;/&nbsp; 2026</span></footer>
+  </div>
+  <dialog id="modal" aria-labelledby="modalTitle"><div id="modalbody"></div></dialog>
+  <input id="pick" type="file" accept="image/*" hidden><div id="plateParty" hidden aria-live="polite"></div>
+  <dialog id="mobileCelebration" aria-labelledby="plateHeading">
+    <div id="partySlot"></div>
+    <div class="party-actions">
+      <a id="savePoster" target="_blank" rel="noopener"></a>
+      <button id="closeParty" type="button"></button>
+    </div>
+  </dialog>
+  <script src="./script.js?v=ac2"></script>
+</body>
+</html>
